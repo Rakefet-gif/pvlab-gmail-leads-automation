@@ -15,6 +15,8 @@
 | [`blueprints/make/pvlab-gmail-lead-intake.make-blueprint.json`](blueprints/make/pvlab-gmail-lead-intake.make-blueprint.json) | **Make.com** | Scenarios ← Create new ← תפריט `⋯` ← **Import Blueprint** |
 | [`blueprints/n8n/pvlab-gmail-lead-intake.n8n-workflow.json`](blueprints/n8n/pvlab-gmail-lead-intake.n8n-workflow.json) | **n8n** | Workflows ← תפריט `⋯` ← **Import from File** (או הדבקה של ה-JSON ישירות לקנבס) |
 
+> **תכנון סוכן AI:** אפיון מפורט של סוכן שמנהל את כל התהליך של PV Lab, מפנייה במייל ועד חשבונית וארכיון, נמצא ב-[`order-agent/SPEC.md`](order-agent/SPEC.md).
+
 > **משימת בונוס:** בריפו יש גם אוטומציה שנייה, [מעקב יומי אחרי הצעות מחיר](#בונוס-מעקב-יומי-אחרי-הצעות-מחיר), שמעדכנת רשומות קיימות בטבלת `Leads`.
 
 ## תרשים הזרימה
