@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ANG-2026-0001-v1",
+    "offer_no": "ANG-2026-0001-v1",
+    "project_id": "PVL-2026-0001",
+    "project_no": "PVL-2026-0001",
+    "date": "2026-11-30",
+    "language": "en",
+    "price_list_version": "2026-01",
+    "calc": {
+      "lines": [
+        {
+          "pos": 1,
+          "code": "EL-IMG",
+          "name_en": "Electroluminescence (EL) imaging",
+          "name_de": "Elektrolumineszenz-Aufnahme (EL)",
+          "unit": "per module",
+          "quantity": 200.0,
+          "unit_price": 9.5,
+          "total": 1900.0,
+          "params": {
+            "module_count": 200
+          },
+          "assumption": ""
+        },
+        {
+          "pos": 2,
+          "code": "STC-FL",
+          "name_en": "STC power measurement (flasher)",
+          "name_de": "STC-Leistungsmessung (Flasher)",
+          "unit": "per module",
+          "quantity": 200.0,
+          "unit_price": 12.0,
+          "total": 2400.0,
+          "params": {
+            "module_count": 200
+          },
+          "assumption": ""
+        },
+        {
+          "pos": 3,
+          "code": "PAL-RET",
+          "name_en": "Return shipping of pallet",
+          "name_de": "Rücksendung Palette",
+          "unit": "per pallet",
+          "quantity": 1.0,
+          "unit_price": 120.0,
+          "total": 120.0,
+          "params": {
+            "pallet_count": 1
+          },
+          "assumption": "1 pallet, as stated in the request"
+        }
+      ],
+      "net": 4420.0,
+      "vat": 839.8,
+      "gross": 5259.8
+    },
+    "open_questions": [
+      "Module type (manufacturer and model) for EL imaging and STC measurement",
+      "Module datasheet for the STC power measurement",
+      "Return address for the pallet",
+      "Purchase order number to be quoted on the invoice"
+    ],
+    "file": "Offer_PVL-2026-0001_v1.docx"
+  },
+  {
+    "id": "ANG-2026-0002-v1",
+    "offer_no": "ANG-2026-0002-v1",
+    "project_id": "PVL-2026-0002",
+    "project_no": "PVL-2026-0002",
+    "date": "2026-11-30",
+    "language": "de",
+    "price_list_version": "2026-01",
+    "calc": {
+      "lines": [
+        {
+          "pos": 1,
+          "code": "PID-96",
+          "name_en": "PID test 96 h (IEC TS 62804-1)",
+          "name_de": "PID-Test 96 h (IEC TS 62804-1)",
+          "unit": "per module",
+          "quantity": 4.0,
+          "unit_price": 180.0,
+          "total": 720.0,
+          "params": {
+            "module_type": "JA Solar JAM54S30-410/MR",
+            "module_count": 4
+          },
+          "assumption": ""
+        }
+      ],
+      "net": 720.0,
+      "vat": 136.8,
+      "gross": 856.8
+    },
+    "open_questions": [
+      "Prüfspannung für den PID-Test (z. B. -1000 V oder -1500 V)"
+    ],
+    "file": "Offer_PVL-2026-0002_v1.docx"
+  }
+]

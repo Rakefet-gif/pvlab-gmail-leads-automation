@@ -1,0 +1,33 @@
+# PV Lab Order Agent — model and run configuration
+# Every value here is explained in AGENT_CONFIG.md.
+
+agent:
+  name: pvlab-order-agent
+  version: 1.0.0
+  stage: request_to_offer        # SPEC.md stages 1-2
+
+model:
+  id: claude-sonnet-5-5          # orchestrator: tool use + reasoning at a reasonable cost
+  max_tokens: 8000
+  effort: medium                 # output_config.effort: low | medium | high
+  thinking: adaptive             # thinking: {type: adaptive}; set to "off" to disable
+
+loop:
+  max_turns: 15                  # hard stop for the tool-use loop
+  require_submit_result: true    # the run only counts if the agent calls submit_result
+
+thresholds:
+  customer_match_min: 0.9        # below this, a customer match goes to a human
+  measurement_match_min: 0.8     # below this, a measurement mapping goes to a human
+
+paths:
+  system_prompt: prompts/system_prompt.md
+  task_prompt: prompts/task_offer.md
+  data_dir: data                 # stand-in for Airtable (customers, price list, projects)
+  out_dir: out                   # generated offers, approval queue, event log
+
+company:
+  name: PV Lab Germany GmbH
+  vat_rate: 0.19
+  currency: EUR
+  offer_valid_days: 30

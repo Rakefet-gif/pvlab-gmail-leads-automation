@@ -1,0 +1,11 @@
+[
+  {"id": "CUST-0001", "name": "BayWa r.e. Solar Projects GmbH", "vat_id": "DE999000101", "domain": "baywa-re.com",
+   "address": "Arabellastraße 4, 81925 München", "city": "München", "language": "en",
+   "invoicing_rules": "PO number required on every invoice", "status": "verified"},
+  {"id": "CUST-0002", "name": "Enerparc AG", "vat_id": "DE999000102", "domain": "enerparc.de",
+   "address": "Zirkusweg 2, 20359 Hamburg", "city": "Hamburg", "language": "de",
+   "invoicing_rules": "", "status": "verified"},
+  {"id": "CUST-0003", "name": "Sonnedix Iberia SL", "vat_id": "ESX9990001A", "domain": "sonnedix.com",
+   "address": "Calle Serrano 21, 28001 Madrid", "city": "Madrid", "language": "en",
+   "invoicing_rules": "", "status": "verified"}
+]

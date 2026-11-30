@@ -1,0 +1,26 @@
+[
+  {
+    "id": "DRF-0001",
+    "project_id": "PVL-2026-0001",
+    "to": "t.lindner@baywa-re.com",
+    "subject": "Offer ANG-2026-0001-v1 - module testing Brandenburg 3 [PVL-2026-0001]",
+    "body": "Dear Mr Lindner,\n\nthank you for your request. Please find attached our offer ANG-2026-0001-v1 for EL imaging and STC power measurement of 200 modules, including the return shipment of the pallet.\n\nThe invoice will be addressed to Solarpark Brandenburg 3 GmbH, as requested. To complete the order we still need:\n- Module type (manufacturer and model) for EL imaging and STC measurement\n- Module datasheet for the STC power measurement\n- Return address for the pallet\n- Purchase order number to be quoted on the invoice\n\nPlease reply to this email with the order and the missing details.\n\nBest regards\nPV Lab Germany GmbH",
+    "language": "en",
+    "attachments": [
+      "Offer_PVL-2026-0001_v1.docx"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "DRF-0002",
+    "project_id": "PVL-2026-0002",
+    "to": "k.vogel@stadtwerke-oranienburg.de",
+    "subject": "Angebot ANG-2026-0002-v1 - PID-Test [PVL-2026-0002]",
+    "body": "Guten Tag Frau Vogel,\n\nvielen Dank für Ihre Anfrage. Anbei erhalten Sie unser Angebot ANG-2026-0002-v1 für einen PID-Test (96 h, IEC TS 62804-1) an 4 Modulen JA Solar JAM54S30-410/MR.\n\nFür die Durchführung benötigen wir noch die Prüfspannung. Bitte teilen Sie uns außerdem mit, ob die Rechnung eine Bestellnummer enthalten soll.\n\nMit freundlichen Grüßen\nPV Lab Germany GmbH",
+    "language": "de",
+    "attachments": [
+      "Offer_PVL-2026-0002_v1.docx"
+    ],
+    "status": "draft"
+  }
+]

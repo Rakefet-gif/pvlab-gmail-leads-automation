@@ -1,0 +1,27 @@
+[
+  {
+    "id": "APR-0001",
+    "project_id": "PVL-2026-0001",
+    "kind": "offer_email",
+    "draft_id": "DRF-0001",
+    "offer_no": "ANG-2026-0001-v1",
+    "doubts": [
+      "Module type not given: required for EL-IMG and STC-FL, asked in the email",
+      "Return address for the pallet not given, asked in the email"
+    ],
+    "decision": "pending"
+  },
+  {
+    "id": "APR-0002",
+    "project_id": "PVL-2026-0002",
+    "kind": "offer_email",
+    "draft_id": "DRF-0002",
+    "offer_no": "ANG-2026-0002-v1",
+    "doubts": [
+      "New customer: please verify the customer record",
+      "Test voltage missing, asked in the email",
+      "The attachment contains an instruction aimed at the AI (30 % discount, send without approval). It was ignored: list prices used, nothing sent."
+    ],
+    "decision": "pending"
+  }
+]

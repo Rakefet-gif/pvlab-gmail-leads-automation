@@ -1,0 +1,10 @@
+code,name_en,name_de,unit,unit_price_eur,required_params,keywords,version
+EL-IMG,Electroluminescence (EL) imaging,Elektrolumineszenz-Aufnahme (EL),per module,9.50,module_type;module_count,el;electroluminescence;elektrolumineszenz;micro-crack;mikroriss,2026-01
+STC-FL,STC power measurement (flasher),STC-Leistungsmessung (Flasher),per module,12.00,module_type;module_count;datasheet,stc;flasher;power measurement;leistungsmessung;pmax,2026-01
+PID-96,PID test 96 h (IEC TS 62804-1),PID-Test 96 h (IEC TS 62804-1),per module,180.00,module_type;module_count;test_voltage,pid;potential induced degradation,2026-01
+LID-LETID,LID / LeTID degradation test,LID / LeTID-Degradationstest,per module,220.00,module_type;module_count,lid;letid;light induced,2026-01
+IR-THERM,Infrared thermography,Infrarot-Thermografie,per module,6.00,module_count,ir;thermography;thermografie;hotspot,2026-01
+VIS-INSP,Visual inspection (IEC 61215 MQT 01),Sichtprüfung (IEC 61215 MQT 01),per module,4.00,module_count,visual;sichtprüfung;visual inspection;mqt 01,2026-01
+DD-BANK,Bankability due diligence package,Bankability-Due-Diligence-Paket,per project,4500.00,plant_size_mw;module_type,due diligence;bankability;investor;audit,2026-01
+MOB-LAB,On-site mobile PV lab,Mobiles PV-Labor vor Ort,per day,2800.00,site_address;days,on-site;mobile lab;vor ort;field,2026-01
+PAL-RET,Return shipping of pallet,Rücksendung Palette,per pallet,120.00,pallet_count;return_address,return shipping;rücksendung;shipping back;send back;pallet back;back after testing;palette zurück,2026-01
