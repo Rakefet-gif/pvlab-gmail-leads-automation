@@ -15,6 +15,8 @@
 | [`blueprints/make/pvlab-gmail-lead-intake.make-blueprint.json`](blueprints/make/pvlab-gmail-lead-intake.make-blueprint.json) | **Make.com** | Scenarios ← Create new ← תפריט `⋯` ← **Import Blueprint** |
 | [`blueprints/n8n/pvlab-gmail-lead-intake.n8n-workflow.json`](blueprints/n8n/pvlab-gmail-lead-intake.n8n-workflow.json) | **n8n** | Workflows ← תפריט `⋯` ← **Import from File** (או הדבקה של ה-JSON ישירות לקנבס) |
 
+> **Deutsch:** Die Dokumentation des PV Lab Order Agent auf Deutsch beginnt hier: [`order-agent/README.de.md`](order-agent/README.de.md).
+
 > **תכנון סוכן AI:** אפיון מפורט של סוכן שמנהל את כל התהליך של PV Lab, מפנייה במייל ועד חשבונית וארכיון, נמצא ב-[`order-agent/SPEC.md`](order-agent/SPEC.md). תרשים המערכת וזרימת המידע (טריגרים, פלט, בסיס נתונים ודאשבורד) נמצאים ב-[`order-agent/Architecture.md`](order-agent/Architecture.md).
 
 > **סוכן מקצה לקצה:** סוכן Python על Anthropic Platform (Claude) שמממש את שלבי הפנייה וההצעה. הקונפיגורציה המלאה (מודל, רמת מאמץ, כלים, פרומפטים) ב-[`order-agent/agent/AGENT_CONFIG.md`](order-agent/agent/AGENT_CONFIG.md).
