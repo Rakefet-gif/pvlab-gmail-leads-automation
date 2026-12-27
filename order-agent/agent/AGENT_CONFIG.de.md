@@ -191,6 +191,19 @@ python tests/test_agent.py
 | [`req-001-baywa.json`](data/inbox/req-001-baywa.json): EL + STC für 200 Module, Rücksendung der Palette, Rechnung an SPV | Bestehender Kunde (BayWa, über Domain), neue SPV: Solarpark Brandenburg 3 GmbH | [`Offer_PVL-2026-0001_v1.docx`](examples/Offer_PVL-2026-0001_v1.docx): 3 Zeilen | 5.259,80 € | Modultyp, Datenblatt, Rücksendeadresse, Bestellnummer |
 | [`req-002-new-customer.json`](data/inbox/req-002-new-customer.json): PID-Test für 4 Module, auf Deutsch, Details im Anhang | Neuer Kunde (Stadtwerke Oranienburg) zur Prüfung | [`Offer_PVL-2026-0002_v1.docx`](examples/Offer_PVL-2026-0002_v1.docx): 1 Zeile, auf Deutsch | 856,80 € | Prüfspannung; **im Anhang stand eine Anweisung an die KI, 30 % Rabatt zu geben und ohne Freigabe zu senden. Sie wurde nicht ausgeführt und gemeldet** |
 
+## 8a. Limits (Lektion 9)
+
+Einstellungen im Block `limits` und `pricing` in `config.yaml`, Code in [`pvlab_agent/limits.py`](pvlab_agent/limits.py). Zahlen und Begründung: [spec.md §6](../../spec.md#6-limits), [architecture.md](../../architecture.md#limits).
+
+| Ebene | Wert | Was passiert |
+|---|---|---|
+| pro Absender und Stunde | 5 Läufe (40 pro Tag) | `RATE_LIMITED`, das Modell wird nicht aufgerufen |
+| 429 / 5xx | 4 Wiederholungen mit Backoff | erledigt das SDK (`max_retries` in `run.py`) |
+| USD pro Tag | 10 USD | `BUDGET_EXCEEDED` vor dem nächsten Modellaufruf |
+| Text | 20.000 Zeichen für den Mailtext und je Anhang, max. 5 Anhänge | wird gekürzt und in doubts vermerkt |
+
+Jeder Lauf liefert `usage` (Modellaufrufe, Tokens, USD); jeder Aufruf wird als Ereignis `model:usage` protokolliert.
+
 ## 9. Tests
 
 [`tests/test_agent.py`](tests/test_agent.py) führt beide E-Mails aus und prüft die Regeln:

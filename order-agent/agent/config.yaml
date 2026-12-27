@@ -16,6 +16,20 @@ loop:
   max_turns: 15                  # hard stop for the tool-use loop
   require_submit_result: true    # the run only counts if the agent calls submit_result
 
+limits:                          # spec.md §6 - three layers, see pvlab_agent/limits.py
+  per_sender_per_hour: 5         # layer 1: runs per sender address per hour
+  max_runs_per_day: 40           # layer 1: runs in total per day
+  sdk_max_retries: 4             # layer 2: Anthropic SDK retries 429/5xx with exponential backoff
+  daily_usd_cap: 10.0            # layer 3: hard stop before the next model call
+  max_attachment_mb: 10          # checked in Make before the agent runs
+  max_attachments: 5
+  max_attachment_chars: 20000
+  max_body_chars: 20000
+
+pricing:                         # USD per million tokens, claude-sonnet-5-5 (Anthropic pricing page, Dec 2026)
+  input_usd_per_mtok: 2.0
+  output_usd_per_mtok: 10.0
+
 thresholds:
   customer_match_min: 0.9        # below this, a customer match goes to a human
   measurement_match_min: 0.8     # below this, a measurement mapping goes to a human
