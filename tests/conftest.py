@@ -9,6 +9,7 @@ REPO = Path(__file__).resolve().parent.parent
 AGENT = REPO / "order-agent" / "agent"
 sys.path.insert(0, str(AGENT))
 sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(REPO / "evals"))
 
 
 def load_json(p):

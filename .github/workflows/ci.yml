@@ -1,0 +1,89 @@
+# The gate (lesson 9, part 4). Runs on every PR to main.
+#   tests fail          -> fix the code
+#   eval score drops    -> inspect evals/runs (artifact) or revert
+#   tokens per run jump -> check effort / prompt length
+# The job summary shows the 3 numbers: tests passed, eval pass rate vs baseline, tokens per eval run.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # full history for the secret scan
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Unit + integration tests (model mocked)
+        run: |
+          python -m pytest --junitxml=pytest.xml | tee pytest.txt
+          echo "## Tests" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`$(tail -n 1 pytest.txt)\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Agent smoke check
+        run: python order-agent/agent/tests/test_agent.py
+
+      - name: Blueprints are valid
+        run: python scripts/validate.py
+
+      - name: No API key anywhere in git history
+        run: |
+          if git log -p --all | grep -En "sk-ant-[A-Za-z0-9_-]{20,}"; then
+            echo "::error::Something that looks like an Anthropic API key is in the git history"; exit 1
+          fi
+          echo "secret scan: clean" >> "$GITHUB_STEP_SUMMARY"
+
+  evals:
+    needs: tests
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Did prompts, tools, model or evals change?
+        id: changed
+        run: |
+          base="${{ github.base_ref || 'main' }}"
+          files=$(git diff --name-only "origin/$base"...HEAD || true)
+          echo "$files"
+          if echo "$files" | grep -Eq '^(order-agent/agent/(prompts/|pvlab_agent/|config\.yaml)|evals/)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "## Evals: skipped (no change to prompts / tools / config / evals)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Evals with Claude (3 runs per case + wording judge)
+        if: steps.changed.outputs.run == 'true' && env.ANTHROPIC_API_KEY != ''
+        run: python evals/run_evals.py --runs 3 --judge --no-history
+
+      - name: Evals with the mock model (no ANTHROPIC_API_KEY secret yet)
+        if: steps.changed.outputs.run == 'true' && env.ANTHROPIC_API_KEY == ''
+        run: python evals/run_evals.py --mock --runs 3 --no-history
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.changed.outputs.run == 'true'
+        with:
+          name: eval-runs
+          path: evals/runs/
+          if-no-files-found: ignore
