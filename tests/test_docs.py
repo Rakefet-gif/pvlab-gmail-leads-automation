@@ -34,3 +34,9 @@ def test_limits_in_spec_match_config(cfg):
         assert f"limits.{key}" in spec, key
     assert f"**{cfg['limits']['per_sender_per_hour']}**" in spec
     assert f"**{int(cfg['limits']['daily_usd_cap'])} $**" in spec
+
+
+def test_readme_links_the_lesson9_files():
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    for f in ("spec.md", "architecture.md", "practice.md", "CLAUDE.md", "evals", "ci.yml", "requirements.txt"):
+        assert f in readme, f
