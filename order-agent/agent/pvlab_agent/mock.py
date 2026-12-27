@@ -123,4 +123,8 @@ class MockClient:
             except StopIteration:
                 blocks = [_text("Done.")]
         stop = "tool_use" if any(b.type == "tool_use" for b in blocks) else "end_turn"
-        return SimpleNamespace(content=blocks, stop_reason=stop)
+        # rough token estimate (4 characters per token) so the limits and the usage log work offline
+        sent = len(json.dumps(messages, ensure_ascii=False, default=lambda o: o.__dict__)) // 4 + 4000
+        written = len(json.dumps([b.__dict__ for b in blocks], ensure_ascii=False)) // 4 + 300
+        return SimpleNamespace(content=blocks, stop_reason=stop,
+                               usage=SimpleNamespace(input_tokens=sent, output_tokens=written))
