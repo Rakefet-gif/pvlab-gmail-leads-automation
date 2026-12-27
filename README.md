@@ -15,6 +15,24 @@
 | [`blueprints/make/pvlab-gmail-lead-intake.make-blueprint.json`](blueprints/make/pvlab-gmail-lead-intake.make-blueprint.json) | **Make.com** | Scenarios ← Create new ← תפריט `⋯` ← **Import Blueprint** |
 | [`blueprints/n8n/pvlab-gmail-lead-intake.n8n-workflow.json`](blueprints/n8n/pvlab-gmail-lead-intake.n8n-workflow.json) | **n8n** | Workflows ← תפריט `⋯` ← **Import from File** (או הדבקה של ה-JSON ישירות לקנבס) |
 
+> **שיעור 9: Agentic Engineering (בונוס).** הריפו בנוי לפי 4 השלבים של השיעור:
+>
+> | שלב | קבצים |
+> |---|---|
+> | 1. Design | [spec.md](spec.md) (Users, Jobs, Not in v1, Speed, Data, Limits, Done) · [architecture.md](architecture.md) (Components, Flows, Storage, Model, Limits, Hosting, Secrets, Decisions) |
+> | 2. Place | [architecture.md → Hosting + Resource sheet](architecture.md#hosting) · מגבלות ב־3 שכבות ב־[limits.py](order-agent/agent/pvlab_agent/limits.py) · [.env.example](.env.example) |
+> | 3. Manage | [practice.md](practice.md) · [CLAUDE.md](CLAUDE.md) · [Issues](../../issues) עם [Milestones](../../milestones) · [תבניות](.github/ISSUE_TEMPLATE) · כל שינוי ב־branch ו־[PR](../../pulls?q=is%3Apr) |
+> | 4. Test / Eval | [tests/](tests) (pytest, המודל מדומה) · [evals/](evals) (cases, grader, history) · [CI](.github/workflows/ci.yml) על כל PR |
+>
+> ```bash
+> pip install -r requirements.txt
+> pytest                              # כל ה־tests, בלי מפתח API
+> python evals/run_evals.py --mock    # evals בלי מפתח
+> python evals/run_evals.py --runs 3  # evals עם Claude (ANTHROPIC_API_KEY)
+> ```
+>
+> Deployment (שלב 5) נלמד בשיעור הבא: Milestone M4.
+
 > **Deutsch:** Die Dokumentation des PV Lab Order Agent auf Deutsch beginnt hier: [`order-agent/README.de.md`](order-agent/README.de.md).
 
 > **תכנון סוכן AI:** אפיון מפורט של סוכן שמנהל את כל התהליך של PV Lab, מפנייה במייל ועד חשבונית וארכיון, נמצא ב-[`order-agent/SPEC.md`](order-agent/SPEC.md). תרשים המערכת וזרימת המידע (טריגרים, פלט, בסיס נתונים ודאשבורד) נמצאים ב-[`order-agent/Architecture.md`](order-agent/Architecture.md).
