@@ -1,0 +1,2 @@
+date,git_sha,mode,model,effort,cases,runs_per_case,runs,passed,pass_rate,input_tokens,output_tokens,tokens_per_run,usd,note
+2026-12-27,17bd820,mock,mock,medium,2,3,6,6,1.000,265803,21338,47856,0.7450,"baseline, MOCK model (no API key yet) - see issue #11"
